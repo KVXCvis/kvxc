@@ -1,0 +1,85 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="google-site-verification" content="Gr0ns1K9GZ8VNP18q1iZIdK03ntuneX9Appwww7ysPg"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>KVXC – smuga kursora, dock i pulpit jak Linux na Windows</title>
+<meta name="description" content="KVXC to program dla Windows: smuga kursora, dock jak w Macu, pulpit w stylu Linuksa, mody do gier i optymalizacje.">
+<meta name="claude:search" content="Strona programu KVXC dla Windows po polsku: smuga kursora, dock, pulpit jak Linux, mody do gier i optymalizacje. Zawiera interaktywny podgląd smugi, listę funkcji i pytania.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:#0f1220;color:#eef0fa;font:400 17px/1.6 Onest,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:0 20px 48px}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0 0 12px}h1{font-size:clamp(56px,16vw,140px)}h2{font-size:24px;margin-top:56px}
+p{margin:0 0 16px;max-width:62ch}.m{color:#9aa4c7}
+#hero{position:relative;background:#151929;border-radius:24px;padding:40px 24px;margin-top:4px;overflow:hidden;cursor:none;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+a.btn,button{display:inline-block;background:var(--a,#5b8cff);color:#0f1220;border:0;border-radius:10px;padding:12px 22px;font:600 16px Onest,sans-serif;text-decoration:none;cursor:pointer;position:relative}
+.sw button{width:34px;height:34px;border-radius:50%;padding:0;margin-right:8px;border:2px solid #9aa4c7}
+dl{margin:0}dl div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:18px 0;border-top:1px solid #2a3050}dt{font-weight:600}dd{margin:0;color:#b8c0dc}
+summary{cursor:pointer;font-weight:600;padding:14px 0;border-top:1px solid #2a3050}
+@media(max-width:600px){dl div{grid-template-columns:1fr;gap:4px}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:#0f1220;display:flex;gap:20px;overflow-x:auto;padding:14px 0;white-space:nowrap}nav a{color:#eef0fa;text-decoration:none}
+.app{display:grid;grid-template-columns:170px 1fr;background:#151929;border:1px solid #2a3050;border-radius:18px;overflow:hidden}
+.tabs{padding:12px;border-right:1px solid #2a3050}.tabs button{display:block;width:100%;text-align:left;background:none;color:#9aa4c7}.tabs button[aria-selected=true]{background:#232942;color:#fff}
+#view{padding:20px;min-height:340px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#232942;border-radius:12px;padding:10px 14px;margin-top:8px}.row input[type=checkbox]{width:22px;height:22px}
+ol li{margin-bottom:8px}kbd{background:#232942;border-radius:6px;padding:2px 8px}
+@media(max-width:600px){.app{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto;border:0}}
+
+body{background:radial-gradient(900px 600px at 10% -5%,#3b2a7a 0,transparent 60%),radial-gradient(800px 600px at 100% 10%,#0e4a6e 0,transparent 60%),#0b0e1c;background-attachment:fixed;min-height:100vh}
+main{max-width:920px}nav{top:calc(env(safe-area-inset-top,0px) + 8px);background:#151a30e6;backdrop-filter:blur(12px);border:1px solid #ffffff1f;border-radius:99px;padding:10px 22px;justify-content:center;justify-content:safe center;font-size:15px}
+nav a:hover{color:#8fd3ff}
+#hero{margin-top:24px;text-align:center;padding:64px 24px;background:linear-gradient(160deg,#ffffff17,#ffffff05);border:1px solid #ffffff24;box-shadow:0 30px 80px #0007}
+h1{background:linear-gradient(90deg,#8fd3ff,#b79cff,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0}
+#hero p{margin-left:auto;margin-right:auto}h2{margin-top:80px;font-size:28px;text-align:center}h2+p.m{text-align:center;margin-inline:auto}#view h2{font-size:20px;text-align:left}
+a.btn{background:linear-gradient(90deg,#8fd3ff,#b79cff);border-radius:99px;padding:14px 32px;box-shadow:0 10px 30px #7c6cff55;transition:transform .15s}a.btn:hover{transform:translateY(-2px)}
+#pobierz,#pobierz~p:not(:last-child),#info{text-align:center;margin-inline:auto}
+.app{background:#12172b;border-color:#ffffff24;box-shadow:0 30px 70px #0008}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}dl div{display:block;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:18px;padding:22px}dt{font-size:19px;color:#8fd3ff;margin-bottom:6px}
+summary{border:1px solid #ffffff1c;background:#ffffff0d;border-radius:14px;padding:14px 18px;margin-top:10px}details p{padding:12px 18px 0}
+input[type=range],input[type=checkbox]{accent-color:#b79cff}
+@media(max-width:600px){nav{justify-content:flex-start}h2{margin-top:56px;font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.btn{transition:none}}
+</style></head><body><main><nav><a href="#hero">Start</a><a href="#podglad">Podgląd</a><a href="#funkcje">Funkcje</a><a href="#pobierz">Pobieranie</a><a href="#instalacja">Instalacja</a><a href="#licencja">Klucz</a><a href="#pytania">Pytania</a></nav>
+<section id="hero"><canvas></canvas><img src="data:image/png;base64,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" width="56" height="56" alt="Ikona KVXC"><h1>KVXC</h1>
+<p>Smuga za kursorem, dock jak w Macu i pulpit w stylu Linuksa. Wszystko w jednym programie dla Windows.</p>
+<a class="btn" id="dl" href="#pobierz">Pobierz</a>
+<p class="m" style="margin:20px 0 8px">Porusz myszką albo palcem i wybierz kolor smugi:</p><div class="sw"></div></section>
+<h2 id="podglad">Zajrzyj do programu</h2><p class="m">To poglądowa makieta. Klikaj zakładki; przełączniki niczego nie zmieniają w komputerze.</p><div class="app"><div class="tabs" role="tablist"></div><div id="view"></div></div>
+<h2 id="funkcje">Co potrafi</h2><dl>
+<div><dt>Smuga kursora</dt><dd>Rozmycie ruchu za kursorem. Ustawiasz długość, przezroczystość, cień i kolor.</dd></div>
+<div><dt>Dock</dt><dd>Zastępuje pasek zadań. Programy dodajesz przyciskiem +, a usuwasz prawym przyciskiem myszy.</dd></div>
+<div><dt>Pulpit jak Linux</dt><dd>Wygląd Ubuntu z dużymi ikonami, własną tapetą i menu pod klawiszem Windows. Niczego z Linuksa nie instaluje.</dd></div>
+<div><dt>Mody do gier</dt><dd>Minecraft, CS2 (tylko Workshop), GTA V (tylko tryb dla jednego gracza) i FiveM.</dd></div>
+<div><dt>Optymalizacje</dt><dd>Plan wysokiej wydajności, wyłączenie nagrywania w tle i przezroczystości, czyszczenie plików tymczasowych, skrót do autostartu. Usuniętych plików nie da się przywrócić.</dd></div></dl>
+<h2 id="pobierz">Pobieranie</h2><p>Plik KVXC_Setup.exe (ok. 19 MB). Python jest w zestawie, nie musisz go osobno instalować. Wymaga 64-bitowego Windows.</p>
+<p id="info" class="m"><a href="https://github.com/kacper3072013-stack/kvxc/releases" target="_blank" rel="noopener">Pobierz z GitHuba</a></p><p><a class="btn" href="https://discord.gg/ZZGnFhs9V8" target="_blank" rel="noopener">Dołącz na Discorda</a></p>
+<h2 id="instalacja">Instalacja i obsługa</h2><ol><li>Pobierz i uruchom KVXC_Setup.exe.</li><li>Przejdź przez kroki instalatora.</li><li>Otwórz KVXC, zaakceptuj zasady i wpisz klucz w zakładce Licencja.</li></ol>
+<p><kbd>F11</kbd> pełny ekran</p><p><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Q</kbd> wyjście z programu</p><p><kbd>Win</kbd> własne menu, gdy włączony jest dock lub tryb Linux</p>
+<h2 id="licencja">Jak zdobyć klucz</h2><p>KVXC odblokowuje się kluczem. Napisz na <a style="color:#8fd3ff" href="https://discord.gg/ZZGnFhs9V8" target="_blank" rel="noopener">naszym Discordzie</a>, żeby go dostać. Potem otwórz zakładkę Licencja, zaakceptuj zasady i wpisz klucz.</p>
+<h2>Zasady licencji</h2><ol><li>Licencja jest dla jednej osoby.</li><li>Nie wolno sprzedawać ani udostępniać klucza.</li><li>Nie wolno sprzedawać programu jako własnego.</li><li>Program działa „tak jak jest”, bez gwarancji.</li><li>Autor: KVXCvis.</li></ol>
+<h2 id="pytania">Pytania</h2>
+<details><summary>Jak zamknąć program?</summary><p>Krzyżykiem w oknie lub skrótem Ctrl+Shift+Q. Klawisz F11 włącza pełny ekran.</p></details>
+<details><summary>Czy KVXC łączy się z internetem?</summary><p>Okładki utworów ze Spotify wyszukuje w iTunes, więc wysyła tam tytuł. Linki i wyszukiwania otwiera w przeglądarce.</p></details>
+<details><summary>Czy uruchamia się razem z Windows?</summary><p>Tylko jeśli włączysz opcję „Pytaj po zalogowaniu i blokadzie”.</p></details>
+<p class="m" style="margin-top:48px">© 2026 KVXCvis</p></main>
+<script>
+const LINK="https://github.com/kacper3072013-stack/kvxc/releases/download/v1.0/KVXC_Setup.exe";
+dl.target='_blank';dl.rel='noopener';
+if(LINK){for(const a of [dl,document.createElement('a')]){a.href=LINK}info.innerHTML='';const a=document.createElement('a');a.className='btn';a.href=LINK;a.textContent='Pobierz KVXC_Setup.exe';a.target='_blank';a.rel='noopener';info.append(a);}
+const h=document.getElementById('hero'),c=h.querySelector('canvas'),x=c.getContext('2d');let col='#ffffff',p=[];
+for(const k of ["#ffffff","#ff4d5e","#ff9f1c","#ffe14d","#3ddc84","#3db8ff","#b06cff"]){const b=document.createElement('button');b.style.background=k;b.setAttribute('aria-label','Kolor '+k);b.onclick=()=>col=k;h.querySelector('.sw').append(b)}
+h.onpointermove=h.onpointerdown=e=>{const r=h.getBoundingClientRect();p.push([e.clientX-r.left,e.clientY-r.top,performance.now()])};
+(function f(t){if(c.width!=h.clientWidth||c.height!=h.clientHeight){c.width=h.clientWidth;c.height=h.clientHeight}x.clearRect(0,0,c.width,c.height);const last=p[p.length-1];p=p.filter(q=>t-q[2]<220||q==last);
+const draw=(X,Y,a)=>{x.globalAlpha=a;x.fillStyle=col;x.beginPath();[[0,0],[0,24],[6,18],[10,28],[15,26],[11,17],[18,17]].forEach((v,i)=>x[i?'lineTo':'moveTo'](X+v[0],Y+v[1]));x.fill()};
+for(let i=1;i<p.length;i++)for(let k=0;k<6;k++)draw(p[i-1][0]+(p[i][0]-p[i-1][0])*k/6,p[i-1][1]+(p[i][1]-p[i-1][1])*k/6,.08*i/p.length);
+if(p.length)draw(p[p.length-1][0],p[p.length-1][1],1);requestAnimationFrame(f)})(0);
+
+const T=(t,o,b)=>`<h2 style="margin:0">${t}</h2><p class="m">${o}</p>${b}`,sw=n=>`<label class="row">${n}<input type="checkbox"></label>`,sl=n=>`<label class="row">${n}<input type="range"></label>`,bt=(n,b)=>`<div class="row">${n}<span class="m">${b}</span></div>`;
+const V={"Smuga":T("Smuga kursora","Włączona",sl("Długość")+sl("Przezroczystość")+sl("Cień")),
+"Dock":T("Dock jak w Macu","Zastępuje pasek zadań",sw("Włącz dock")+sl("Rozmiar")),
+"Linux":T("Pulpit jak Linux","Wygląd Ubuntu na Windowsie",sw("Włącz pulpit")+bt("Tapeta","kolor lub zdjęcie")+sw("Pytaj po zalogowaniu i blokadzie")),
+"Mods":T("Mody do gier","Mody na Discordzie KVXC",["Minecraft","CS2","GTA V","FiveM"].map(g=>bt(g,"Pobierz mody")).join("")),
+"Optymalizacje":T("Optymalizacje PC","Proste ustawienia Windows",sw("Wysoka wydajność")+sw("Wyłącz nagrywanie w tle")+sw("Wyłącz przezroczystość")+bt("Pliki tymczasowe","Wyczyść")+bt("Autostart","Otwórz")),
+"Licencja":T("Licencja","Wpisz klucz, aby odblokować program",sw("Akceptuję zasady")+bt("Klucz licencyjny","Wpisz klucz"))};
+const tabs=document.querySelector('.tabs'),view=document.getElementById('view');
+for(const n in V){const b=document.createElement('button');b.textContent=n;b.setAttribute('role','tab');b.onclick=()=>{view.innerHTML=V[n];for(const o of tabs.children)o.setAttribute('aria-selected',o==b)};tabs.append(b)}
+tabs.firstChild.click();
+</script></body></html>
